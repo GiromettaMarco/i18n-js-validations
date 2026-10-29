@@ -1,4 +1,4 @@
-//#region src/replies/message.ts
+// src/replies/message.ts
 var e = class {
 	key;
 	replacements;
@@ -360,5 +360,4 @@ var e = class {
 		return !this.reply.hasErrors;
 	}
 };
-//#endregion
 export { e as Message, t as RuleReply, y as Validation, r as ValidationReply, n as ValidationRule };
