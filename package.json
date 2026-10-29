@@ -1,6 +1,6 @@
 {
   "name": "i18n-js-validations",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "Low-level JavaScript value validator predisposed for i18n and extension",
   "keywords": [
     "validation",
@@ -15,7 +15,11 @@
     "type": "git",
     "url": "git+https://github.com/GiromettaMarco/i18n-js-validations.git"
   },
-  "author": "Girometta Marco",
+  "author": {
+    "name": "Marco Girometta",
+    "email": "info@marcogirometta.com",
+    "url": "https://marcogirometta.com/"
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -36,9 +40,7 @@
     "dist"
   ],
   "scripts": {
-    "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
     "test": "vitest --ui --typecheck --coverage",
     "prettier": "prettier . --write",
     "prettier-watch": "onchange \"**/*\" -- prettier --write --ignore-unknown {{changed}}",
