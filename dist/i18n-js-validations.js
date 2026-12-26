@@ -6,14 +6,18 @@ var e = class {
 	constructor(e, t) {
 		this.key = e, t && (this.replacements = t);
 	}
-}, t = class {
+}, 
+// src/replies/ruleReply.ts
+t = class {
 	rule;
 	passed;
 	message;
 	constructor(e, t, n) {
 		this.rule = e, this.passed = t, n !== void 0 && (this.message = n);
 	}
-}, n = class {
+}, 
+// src/rules/validationRule.ts
+n = class {
 	strings;
 	reply(n = "fail", r, i, a) {
 		let o = n === "success", s = r !== void 0 && r !== "", c = this.getString(n, s, i);
@@ -34,7 +38,9 @@ var e = class {
 		let r = t ? "withLabel" : "withoutLabel";
 		if (this.strings?.[e]?.[r]) return n && this.strings[e][r][n] ? this.strings[e][r][n] : this.strings[e][r].default;
 	}
-}, r = class {
+}, 
+// src/replies/validationReply.ts
+r = class {
 	replies = [];
 	hasErrors = !1;
 	errorMessages = [];
@@ -44,7 +50,9 @@ var e = class {
 	push(e) {
 		return e.passed || (this.hasErrors = !0, e.message !== void 0 && this.errorMessages.push(e.message)), this.replies.push(e);
 	}
-}, i = class extends n {
+}, 
+// src/rules/alpha.ts
+i = class extends n {
 	name = "alpha";
 	strings = { fail: {
 		withLabel: {
@@ -61,7 +69,9 @@ var e = class {
 		let i = t[0] === "ascii";
 		return this.validate(e, { ascii: i }, n, r);
 	}
-}, a = class extends n {
+}, 
+// src/rules/alphaDash.ts
+a = class extends n {
 	name = "alpha_dash";
 	strings = { fail: {
 		withLabel: {
@@ -79,7 +89,9 @@ var e = class {
 		let a = t[0] === "ascii";
 		return this.validate(i, { ascii: a }, n, r);
 	}
-}, o = class extends n {
+}, 
+// src/rules/alphaNum.ts
+o = class extends n {
 	name = "alpha_num";
 	strings = { fail: {
 		withLabel: {
@@ -97,7 +109,9 @@ var e = class {
 		let a = t[0] === "ascii";
 		return this.validate(i, { ascii: a }, n, r);
 	}
-}, s = class extends n {
+}, 
+// src/rules/equal.ts
+s = class extends n {
 	name = "equal";
 	strings = { fail: {
 		withLabel: {
@@ -115,7 +129,9 @@ var e = class {
 		let i = typeof e == "string" ? e : String(e);
 		return this.validate(i, { comparison: t }, n, r);
 	}
-}, c = class extends n {
+}, 
+// src/rules/hexColor.ts
+c = class extends n {
 	name = "hex_color";
 	strings = { fail: {
 		withLabel: {
@@ -127,7 +143,9 @@ var e = class {
 	validate(e, t, n) {
 		return typeof e == "string" && /^#(?:(?:[0-9a-f]{3}){1,2}|(?:[0-9a-f]{4}){1,2})$/i.test(e) ? this.replySuccess(t, n) : this.replyFail(t, n);
 	}
-}, l = class extends n {
+}, 
+// src/rules/integer.ts
+l = class extends n {
 	name = "integer";
 	strings = { fail: {
 		withLabel: {
@@ -139,7 +157,9 @@ var e = class {
 	validate(e, t, n) {
 		return typeof e == "number" && Number.isInteger(e) || typeof e == "string" && /^[0-9.]+$/.test(e) && Number.isInteger(Number(e)) ? this.replySuccess(t, n) : this.replyFail(t, n);
 	}
-}, u = class extends n {
+}, 
+// src/rules/max.ts
+u = class extends n {
 	name = "max";
 	strings = { fail: {
 		withLabel: {
@@ -160,7 +180,9 @@ var e = class {
 		let i = Number(e);
 		return isNaN(i) ? this.replyFail(n, r) : this.validate(i, { max: Number(t[0]) }, n, r);
 	}
-}, d = class extends n {
+}, 
+// src/rules/maxChars.ts
+d = class extends n {
 	name = "max_chars";
 	strings = { fail: {
 		withLabel: {
@@ -181,7 +203,9 @@ var e = class {
 		let i = "";
 		return typeof e == "number" ? i = e.toString() : typeof e == "string" && (i = e), this.validate(i, { max: parseInt(t[0]) }, n, r);
 	}
-}, f = class extends n {
+}, 
+// src/rules/min.ts
+f = class extends n {
 	name = "min";
 	strings = { fail: {
 		withLabel: {
@@ -202,7 +226,9 @@ var e = class {
 		let i = Number(e);
 		return isNaN(i) ? this.replyFail(n, r) : this.validate(i, { min: Number(t[0]) }, n, r);
 	}
-}, p = class extends n {
+}, 
+// src/rules/minChars.ts
+p = class extends n {
 	name = "min_chars";
 	strings = { fail: {
 		withLabel: {
@@ -223,7 +249,9 @@ var e = class {
 		let i = "";
 		return typeof e == "number" ? i = e.toString() : typeof e == "string" && (i = e), this.validate(i, { min: parseInt(t[0]) }, n, r);
 	}
-}, m = class extends n {
+}, 
+// src/rules/notEqual.ts
+m = class extends n {
 	name = "not_equal";
 	strings = { fail: {
 		withLabel: {
@@ -244,7 +272,9 @@ var e = class {
 		let i = typeof e == "string" ? e : String(e);
 		return this.validate(i, { comparison: t }, n, r);
 	}
-}, h = class extends n {
+}, 
+// src/rules/notRegex.ts
+h = class extends n {
 	name = "not_regex";
 	strings = { fail: {
 		withLabel: {
@@ -264,7 +294,9 @@ var e = class {
 			flags: t[1]
 		}, n, r);
 	}
-}, g = class extends n {
+}, 
+// src/rules/numeric.ts
+g = class extends n {
 	name = "numeric";
 	strings = { fail: {
 		withLabel: {
@@ -276,7 +308,9 @@ var e = class {
 	validate(e, t, n) {
 		return typeof e == "number" || /^[0-9.]+$/.test(String(e)) && !isNaN(Number(e)) ? this.replySuccess(t, n) : this.replyFail(t, n);
 	}
-}, _ = class extends n {
+}, 
+// src/rules/regex.ts
+_ = class extends n {
 	name = "regex";
 	strings = { fail: {
 		withLabel: {
@@ -296,7 +330,9 @@ var e = class {
 			flags: t[1]
 		}, n, r);
 	}
-}, v = class extends n {
+}, 
+// src/rules/required.ts
+v = class extends n {
 	name = "required";
 	strings = { fail: {
 		withLabel: {
@@ -308,7 +344,9 @@ var e = class {
 	validate(e, t, n) {
 		return e == null ? this.replyFail(t, n) : typeof e == "boolean" ? this.replySuccess(t, n) : typeof e == "number" ? isNaN(e) ? this.replyFail(t, n) : this.replySuccess(t, n) : e.trim().length > 0 ? this.replySuccess(t, n) : this.replyFail(t, n);
 	}
-}, y = class {
+}, 
+// src/validation.ts
+y = class {
 	rules = {
 		alpha: new i(),
 		alpha_dash: new a(),
